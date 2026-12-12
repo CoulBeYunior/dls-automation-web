@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DLS Automation — Controlador Web Multipágina v2.4
-   Cortina de Barrido GPU Determinística + Hero Video + Sectores Video + Form
+   DLS Automation — Controlador Web Multipágina v2.5
+   Cortina de Barrido GPU Determinística + Hero Video Sincronizado + Sectores + Form
    ========================================================================== */
 (function () {
   "use strict";
@@ -263,7 +263,7 @@
   });
 
   // --------------------------------------------------------------------------
-  // 3. HERO CARRUSEL FULL-BLEED (3 diapositivas, 6.5s, pausa y videos bajo demanda)
+  // 3. HERO CARRUSEL FULL-BLEED (duración sincronizada exactamente con el video original)
   // --------------------------------------------------------------------------
   (function initHeroCarousel() {
     var carousel = document.getElementById("heroCarousel");
@@ -276,22 +276,38 @@
 
     var current = 0;
     var paused = prefersReducedMotion;
-    var intervalMs = 6500;
     var timer = null;
+    var slideStartedAt = 0;
+    var remainingMs = 0;
+    var activeEndedVideo = null;
+    var activeEndedHandler = null;
 
-    function syncSlideVideos() {
-      for (var i = 0; i < slides.length; i++) {
-        var vid = slides[i].querySelector(".hero-video");
-        if (!vid) continue;
-        if (i === current && !paused && !prefersReducedMotion && !document.hidden) {
-          safePlay(vid);
-        } else {
-          safePause(vid);
-        }
+    function getSlideDurationMs(idx) {
+      var slide = slides[idx];
+      var vid = slide ? slide.querySelector(".hero-video") : null;
+      if (vid && isFinite(vid.duration) && vid.duration > 0.5) {
+        return Math.round(vid.duration * 1000);
+      }
+      var attr = slide ? parseInt(slide.getAttribute("data-duration"), 10) : NaN;
+      return !isNaN(attr) && attr > 500 ? attr : 5000;
+    }
+
+    function detachEndedListener() {
+      if (activeEndedVideo && activeEndedHandler) {
+        activeEndedVideo.removeEventListener("ended", activeEndedHandler);
+      }
+      activeEndedVideo = null;
+      activeEndedHandler = null;
+    }
+
+    function clearSlideTimer() {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
       }
     }
 
-    function restartProgressBar(idx) {
+    function restartProgressBar(idx, durationMs) {
       for (var i = 0; i < progBtns.length; i++) {
         var btn = progBtns[i];
         var fill = btn.querySelector(".hero-prog-fill");
@@ -304,37 +320,82 @@
         }
       }
       if (progBtns[idx]) {
+        progBtns[idx].style.setProperty("--slide-duration", durationMs + "ms");
         progBtns[idx].classList.add("is-active");
         progBtns[idx].setAttribute("aria-selected", "true");
       }
     }
 
+    function scheduleAdvance(delayMs, hasVideo) {
+      clearSlideTimer();
+      if (paused || document.hidden) return;
+      slideStartedAt = Date.now();
+      remainingMs = Math.max(120, delayMs);
+      // En slides de video, el evento `ended` dispara el avance exacto; el timer actúa como respaldo seguro
+      var safeDelay = hasVideo ? remainingMs + 450 : remainingMs;
+      timer = setTimeout(function () {
+        goTo(current + 1);
+      }, safeDelay);
+    }
+
+    function pauseInactiveVideos(activeIdx) {
+      for (var i = 0; i < slides.length; i++) {
+        if (i === activeIdx) continue;
+        var vid = slides[i].querySelector(".hero-video");
+        if (vid) {
+          safePause(vid);
+        }
+      }
+    }
+
     function goTo(index) {
+      clearSlideTimer();
+      detachEndedListener();
+
       current = (index + slides.length) % slides.length;
       for (var i = 0; i < slides.length; i++) {
         var active = i === current;
         slides[i].classList.toggle("is-active", active);
         slides[i].setAttribute("aria-hidden", String(!active));
       }
-      restartProgressBar(current);
-      syncSlideVideos();
-      scheduleNext();
-    }
 
-    function scheduleNext() {
-      if (timer) {
-        clearTimeout(timer);
-        timer = null;
+      pauseInactiveVideos(current);
+
+      var activeSlide = slides[current];
+      var activeVid = activeSlide.querySelector(".hero-video");
+      var durationMs = getSlideDurationMs(current);
+      remainingMs = durationMs;
+
+      restartProgressBar(current, durationMs);
+
+      if (activeVid) {
+        try {
+          activeVid.currentTime = 0;
+        } catch (e) {}
+
+        var expectedSlide = current;
+        activeEndedVideo = activeVid;
+        activeEndedHandler = function () {
+          if (current === expectedSlide && !paused && !document.hidden) {
+            goTo(current + 1);
+          }
+        };
+        activeVid.addEventListener("ended", activeEndedHandler);
+
+        if (!paused && !prefersReducedMotion && !document.hidden) {
+          safePlay(activeVid);
+        } else {
+          safePause(activeVid);
+        }
       }
-      if (!paused) {
-        timer = setTimeout(function () {
-          goTo(current + 1);
-        }, intervalMs);
-      }
+
+      scheduleAdvance(durationMs, Boolean(activeVid));
     }
 
     function setPaused(state) {
-      paused = Boolean(state);
+      var nextPaused = Boolean(state);
+      if (nextPaused === paused) return;
+      paused = nextPaused;
       carousel.classList.toggle("is-paused", paused);
       if (pauseBtn) {
         pauseBtn.setAttribute("aria-pressed", String(paused));
@@ -343,16 +404,29 @@
           paused ? "Reanudar carrusel" : "Pausar carrusel"
         );
       }
+
+      var activeVid = slides[current].querySelector(".hero-video");
+
       if (paused) {
-        if (timer) {
-          clearTimeout(timer);
-          timer = null;
+        clearSlideTimer();
+        if (activeVid && isFinite(activeVid.duration) && activeVid.duration > 0) {
+          remainingMs = Math.max(120, Math.round((activeVid.duration - activeVid.currentTime) * 1000));
+        } else if (slideStartedAt) {
+          remainingMs = Math.max(120, remainingMs - (Date.now() - slideStartedAt));
         }
+        if (activeVid) safePause(activeVid);
       } else {
-        restartProgressBar(current);
-        scheduleNext();
+        if (activeVid) {
+          if (activeVid.ended) {
+            goTo(current + 1);
+            return;
+          }
+          if (!prefersReducedMotion && !document.hidden) {
+            safePlay(activeVid);
+          }
+        }
+        scheduleAdvance(remainingMs || getSlideDurationMs(current), Boolean(activeVid));
       }
-      syncSlideVideos();
     }
 
     for (var b = 0; b < progBtns.length; b++) {
@@ -370,16 +444,20 @@
     }
 
     document.addEventListener("visibilitychange", function () {
+      var activeVid = slides[current].querySelector(".hero-video");
       if (document.hidden) {
-        if (timer) {
-          clearTimeout(timer);
-          timer = null;
+        clearSlideTimer();
+        if (activeVid) safePause(activeVid);
+        carousel.classList.add("is-paused");
+      } else {
+        carousel.classList.toggle("is-paused", paused);
+        if (!paused) {
+          if (activeVid && !prefersReducedMotion) {
+            safePlay(activeVid);
+          }
+          scheduleAdvance(remainingMs || getSlideDurationMs(current), Boolean(activeVid));
         }
-      } else if (!paused && !timer) {
-        restartProgressBar(current);
-        scheduleNext();
       }
-      syncSlideVideos();
     });
 
     carousel.classList.toggle("is-paused", paused);

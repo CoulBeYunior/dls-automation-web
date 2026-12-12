@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DLS Automation — Hoja de Estilos Corporativa Multipágina (v2.4)
-   Paleta Clara Corporativa ("Papel Técnico") · Videos Bajo Demanda
+   DLS Automation — Hoja de Estilos Corporativa Multipágina (v2.5)
+   Paleta Clara Corporativa ("Papel Técnico") · Videos Originales HD
    Cortina de Barrido GPU Determinística + Movimiento Ambiental 60 FPS
    ========================================================================== */
 
@@ -369,21 +369,24 @@ html.wipe-active .page-wipe {
   background: linear-gradient(108deg, #011338 0%, #021E55 44%, #063278 76%, #0C5CA3 100%);
 }
 
-/* Slides 2 & 3: videos full-bleed nítidos a la derecha (sin Ken Burns sobre videos) */
+/* Slides 2 & 3: videos originales 1920x1080 en escenario derecho sin zoom ni recorte vertical */
 .hero-video {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: auto;
   height: 100%;
+  min-width: 58%;
+  max-width: none;
   object-fit: cover;
-  object-position: 78% center;
+  object-position: center center;
   z-index: 0;
-  filter: brightness(0.84) contrast(1.06) saturate(0.96);
 }
 
 .hero-video--hotel {
-  object-position: 62% center;
-  filter: brightness(0.94) contrast(1.04) saturate(1.02);
+  object-position: center center;
 }
 
 .hero-art {
@@ -484,12 +487,11 @@ html.wipe-active .page-wipe {
 
 .hero-prog-btn.is-active .hero-prog-fill {
   background: var(--white);
-  animation: heroProgressFill 6.5s linear forwards;
+  animation: heroProgressFill var(--slide-duration, 4000ms) linear forwards;
 }
 
 .hero-carousel.is-paused .hero-prog-btn.is-active .hero-prog-fill {
-  animation: none;
-  transform: scaleX(1);
+  animation-play-state: paused;
 }
 
 @keyframes heroProgressFill {
@@ -505,7 +507,7 @@ html.wipe-active .page-wipe {
 }
 
 .hero-copy-box {
-  max-width: 520px;
+  max-width: 475px;
 }
 
 .hero-eyebrow {
@@ -928,18 +930,8 @@ html.wipe-active .page-wipe {
   transform: scale(1.03);
 }
 
-.media-card-thumb.is-diagram {
-  background: #F4F7FB;
-  border-bottom: 1px solid var(--border);
-}
-
-.media-card-thumb.is-diagram img {
-  object-fit: contain;
-  padding: 8px;
-}
-
-.media-card:hover .media-card-thumb.is-diagram img {
-  transform: scale(1.01);
+.img-bms-frame {
+  object-position: center 84%;
 }
 
 .media-card-body {
@@ -1343,15 +1335,6 @@ html.wipe-active .page-wipe {
   object-fit: cover;
 }
 
-.detail-media.is-diagram {
-  background: #F4F7FB;
-}
-
-.detail-media.is-diagram img {
-  object-fit: contain;
-  padding: 8px;
-}
-
 .detail-media video {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -1582,7 +1565,7 @@ html.wipe-active .page-wipe {
 }
 
 /* ==========================================================================
-   FOOTER CORPORATIVO (#021E55 + LOGO TRANSPARENTE DIRECTO SIN CAJA BLANCA)
+   FOOTER CORPORATIVO (#021E55 + LOGO ORIGINAL EN CONTENEDOR BLANCO LIMPIO)
    ========================================================================== */
 .site-footer {
   background: var(--navy);
@@ -1601,10 +1584,29 @@ html.wipe-active .page-wipe {
   flex-wrap: wrap;
 }
 
+.footer-brand-box {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: auto;
+  background: var(--white);
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 16px rgba(1, 16, 48, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.footer-brand-box:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(1, 16, 48, 0.36);
+}
+
 .footer-logo {
-  height: 48px;
+  height: 44px;
   width: auto;
   background: transparent;
+  display: block;
 }
 
 .footer-nav {
@@ -2059,6 +2061,11 @@ html.js-reveal [data-reveal].is-visible {
   }
 
   .hero-video {
+    inset: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
     object-position: center center;
   }
 
@@ -2200,8 +2207,12 @@ html.js-reveal [data-reveal].is-visible {
     align-items: flex-start;
   }
 
+  .footer-brand-box {
+    padding: 8px 14px;
+  }
+
   .footer-logo {
-    height: 40px;
+    height: 36px;
   }
 
   .footer-nav {

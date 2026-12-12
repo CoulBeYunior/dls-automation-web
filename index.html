@@ -80,7 +80,7 @@
 
       <div class="hero-slides">
         <!-- SLIDE 1: MARCA Y AUTOMATIZACIÓN INTELIGENTE (ONDAS PARAMÉTRICAS FLUIDAS + CINTAS SANGRANDO) -->
-        <div class="hero-slide hero-slide-parametric is-active" aria-hidden="false">
+        <div class="hero-slide hero-slide-parametric is-active" data-duration="5000" aria-hidden="false">
           <svg class="hero-art" viewBox="0 0 1440 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="dlsHeroLeft" x1="0%" y1="0%" x2="100%" y2="20%">
@@ -179,9 +179,9 @@
           </div>
         </div>
 
-        <!-- SLIDE 2: BMS Y ENERGÍA (VIDEO FULL-BLEED H.264 + 2 CINTAS DIAGONALES PARALELAS REDONDEADAS SANGRANDO) -->
-        <div class="hero-slide hero-slide-photo" aria-hidden="true">
-          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero_hvac_poster.webp" aria-hidden="true">
+        <!-- SLIDE 2: BMS Y ENERGÍA (VIDEO ORIGINAL 1920x1080 SIN RECORTE VERTICAL NI ZOOM) -->
+        <div class="hero-slide hero-slide-photo" data-duration="4000" aria-hidden="true">
+          <video class="hero-video" muted playsinline preload="auto" poster="assets/img/hero_hvac_poster.webp" aria-hidden="true">
             <source src="assets/video/hero_hvac.mp4" type="video/mp4">
           </video>
           <svg class="hero-art" viewBox="0 0 1440 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -191,35 +191,27 @@
                 <stop offset="100%" stop-color="#021E55"/>
               </linearGradient>
               <linearGradient id="dlsRibbonA" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#3B9EE3" stop-opacity="0.72"/>
-                <stop offset="52%" stop-color="#107EC9" stop-opacity="0.62"/>
-                <stop offset="100%" stop-color="#0C5CA3" stop-opacity="0.78"/>
+                <stop offset="0%" stop-color="#3B9EE3" stop-opacity="0.62"/>
+                <stop offset="52%" stop-color="#107EC9" stop-opacity="0.50"/>
+                <stop offset="100%" stop-color="#0C5CA3" stop-opacity="0.66"/>
               </linearGradient>
               <linearGradient id="dlsRibbonB" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#7CC4F8" stop-opacity="0.44"/>
-                <stop offset="100%" stop-color="#107EC9" stop-opacity="0.26"/>
+                <stop offset="0%" stop-color="#7CC4F8" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#107EC9" stop-opacity="0.18"/>
               </linearGradient>
             </defs>
 
-            <!-- Plano diagonal sólido #021E55 garantizando respaldo oscuro detrás de todo el texto -->
-            <polygon points="-20,-20 848,-20 676,680 -20,680" fill="url(#dlsSlide2Wedge)"/>
+            <!-- Plano diagonal sólido #021E55 ajustado al bloque editorial para abrir al máximo el escenario de video -->
+            <polygon points="-20,-20 742,-20 656,680 -20,680" fill="url(#dlsSlide2Wedge)"/>
 
-            <!-- Dos cintas diagonales paralelas translúcidas con flotación independiente -->
-            <g transform="rotate(14.5 790 330)">
+            <!-- Dos cintas diagonales paralelas finas y elegantes bordeando el corte -->
+            <g transform="rotate(7.2 700 330)">
               <g class="amb-anim amb-float-ribbon-a">
-                <rect x="758" y="-150" width="76" height="960" rx="32" fill="url(#dlsRibbonA)"/>
-                <line x1="752" y1="-150" x2="752" y2="810" stroke="#7CC4F8" stroke-width="1.6" stroke-opacity="0.7"/>
+                <rect x="698" y="-120" width="44" height="900" rx="22" fill="url(#dlsRibbonA)"/>
+                <line x1="694" y1="-120" x2="694" y2="780" stroke="#7CC4F8" stroke-width="1.6" stroke-opacity="0.72"/>
               </g>
               <g class="amb-anim amb-float-ribbon-b">
-                <rect x="854" y="-130" width="52" height="940" rx="24" fill="url(#dlsRibbonB)"/>
-              </g>
-            </g>
-
-            <!-- Acento diagonal complementario saliendo de la esquina inferior derecha -->
-            <g transform="rotate(14.5 1380 560)">
-              <g class="amb-anim amb-float-ribbon-c">
-                <rect x="1310" y="340" width="94" height="460" rx="34" fill="#107EC9" fill-opacity="0.52"/>
-                <rect x="1282" y="420" width="22" height="360" rx="11" fill="#7CC4F8" fill-opacity="0.35"/>
+                <rect x="754" y="-110" width="26" height="880" rx="13" fill="url(#dlsRibbonB)"/>
               </g>
             </g>
           </svg>
@@ -239,37 +231,27 @@
           </div>
         </div>
 
-        <!-- SLIDE 3: CONTINUIDAD Y ENTORNOS DE ALTO NIVEL (VIDEO HOTELERO FULL-BLEED H.264) -->
-        <div class="hero-slide hero-slide-photo" aria-hidden="true">
-          <video class="hero-video hero-video--hotel" muted loop playsinline preload="none" poster="assets/img/hero_hotel_poster.webp" aria-hidden="true">
+        <!-- SLIDE 3: CONTINUIDAD Y ENTORNOS DE ALTO NIVEL (VIDEO ORIGINAL 1920x1080 SIN RECORTE VERTICAL NI ZOOM) -->
+        <div class="hero-slide hero-slide-photo" data-duration="4000" aria-hidden="true">
+          <video class="hero-video hero-video--hotel" muted playsinline preload="auto" poster="assets/img/hero_hotel_poster.webp" aria-hidden="true">
             <source src="assets/video/hero_hotel.mp4" type="video/mp4">
           </video>
           <svg class="hero-art" viewBox="0 0 1440 660" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
-              <radialGradient id="dlsSlide3Spot" cx="54%" cy="42%" r="36%">
-                <stop offset="0%" stop-color="#107EC9" stop-opacity="0.30"/>
+              <radialGradient id="dlsSlide3Spot" cx="46%" cy="42%" r="34%">
+                <stop offset="0%" stop-color="#107EC9" stop-opacity="0.28"/>
                 <stop offset="100%" stop-color="#021E55" stop-opacity="0"/>
               </radialGradient>
             </defs>
 
-            <!-- Bloque oscuro izquierdo sólido + iluminación direccional -->
-            <polygon points="-20,-20 806,-20 694,680 -20,680" fill="#021E55"/>
-            <rect class="amb-anim amb-glow-breathe" x="420" y="0" width="520" height="660" fill="url(#dlsSlide3Spot)"/>
+            <!-- Bloque oscuro izquierdo sólido + planos diagonales escalonados discretos -->
+            <polygon points="-20,-20 738,-20 656,680 -20,680" fill="#021E55"/>
+            <rect class="amb-anim amb-glow-breathe" x="350" y="0" width="460" height="660" fill="url(#dlsSlide3Spot)"/>
 
-            <!-- Planos diagonales escalonados translúcidos con flotación independiente -->
-            <polygon class="amb-anim amb-plane-a" points="796,-20 886,-20 774,680 684,680" fill="#021E55" fill-opacity="0.52"/>
-            <polygon class="amb-anim amb-plane-b" points="870,-20 946,-20 834,680 758,680" fill="#0C5CA3" fill-opacity="0.34"/>
-            <polygon class="amb-anim amb-plane-c" points="934,-20 994,-20 882,680 822,680" fill="#107EC9" fill-opacity="0.18"/>
-            <line x1="806" y1="-20" x2="694" y2="680" stroke="#3B9EE3" stroke-width="2" stroke-opacity="0.82"/>
-
-            <!-- Trazos vectoriales de telemetría y precisión saliendo del margen derecho -->
-            <g class="amb-anim amb-trace-drift" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="845,112 1110,112 1158,72 1500,72" stroke="#7CC4F8" stroke-width="1.4" stroke-opacity="0.56"/>
-              <polyline points="832,138 1075,138 1132,90 1500,90" stroke="#3B9EE3" stroke-width="1.0" stroke-opacity="0.34"/>
-              <polyline points="792,516 1190,516 1244,468 1500,468" stroke="#7CC4F8" stroke-width="1.4" stroke-opacity="0.52"/>
-              <circle class="amb-anim amb-node-pulse" cx="1110" cy="112" r="3.8" fill="#021E55" stroke="#7CC4F8" stroke-width="1.7"/>
-              <circle class="amb-anim amb-node-pulse amb-delay-1" cx="1190" cy="516" r="3.8" fill="#021E55" stroke="#7CC4F8" stroke-width="1.7"/>
-            </g>
+            <polygon class="amb-anim amb-plane-a" points="728,-20 784,-20 702,680 646,680" fill="#021E55" fill-opacity="0.46"/>
+            <polygon class="amb-anim amb-plane-b" points="776,-20 822,-20 740,680 694,680" fill="#0C5CA3" fill-opacity="0.28"/>
+            <polygon class="amb-anim amb-plane-c" points="814,-20 848,-20 766,680 732,680" fill="#107EC9" fill-opacity="0.14"/>
+            <line x1="738" y1="-20" x2="656" y2="680" stroke="#3B9EE3" stroke-width="2" stroke-opacity="0.82"/>
           </svg>
 
           <div class="container hero-content">
@@ -420,8 +402,8 @@
           </article>
 
           <article class="media-card" data-reveal>
-            <div class="media-card-thumb is-diagram">
-              <img src="assets/img/sol_bms_ems.webp" alt="Diagrama isométrico de integración BMS en edificios: climatización HVAC, iluminación, bombeo, medición eléctrica y zona de monitoreo" width="1400" height="1050">
+            <div class="media-card-thumb">
+              <img src="assets/img/sol_bms_ems.webp" class="img-bms-frame" alt="Diagrama isométrico de integración BMS en edificios: climatización HVAC, iluminación, bombeo, medición eléctrica y zona de monitoreo" width="2336" height="1752">
             </div>
             <div class="media-card-body">
               <h3>Sistemas BMS y Energía</h3>
@@ -432,7 +414,7 @@
 
           <article class="media-card" data-reveal>
             <div class="media-card-thumb">
-              <img src="assets/img/sol_diagnostico.webp" alt="Equipo portátil conectado a gabinete eléctrico industrial para diagnóstico técnico y monitoreo de tendencias" width="1400" height="787">
+              <img src="assets/img/sol_diagnostico.webp" alt="Equipo portátil conectado a gabinete eléctrico industrial para diagnóstico técnico y monitoreo de tendencias" width="2720" height="1530">
             </div>
             <div class="media-card-body">
               <h3>Diagnóstico y Mantenimiento</h3>
@@ -564,11 +546,11 @@
     </section>
   </main>
 
-  <!-- FOOTER CORPORATIVO (#021E55 + LOGO TRANSPARENTE REAL DIRECTO) -->
+  <!-- FOOTER CORPORATIVO (#021E55 + LOGO ORIGINAL EN CONTENEDOR BLANCO LIMPIO) -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a href="index.html" class="brand-link" aria-label="DLS Automation — Inicio">
-        <img src="assets/DLS_Logo_Nav_Oscuro.png" alt="DLS Automation — Digital Logic Solutions" class="footer-logo" width="1039" height="200">
+      <a href="index.html" class="footer-brand-box" aria-label="DLS Automation — Inicio">
+        <img src="assets/DLS_Logo_Nav_Claro.png" alt="DLS Automation — Digital Logic Solutions" class="footer-logo" width="1039" height="200">
       </a>
 
       <nav class="footer-nav" aria-label="Navegación inferior">
