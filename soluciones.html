@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Soluciones técnicas de DLS Automation: automatización industrial y PLC, control eléctrico y tableros, sistemas BMS y monitoreo energético, y diagnóstico industrial.">
+  <title>Soluciones | DLS Automation — Ingeniería en Automatización y Control</title>
+  <link rel="icon" type="image/png" href="assets/DLS_Isotipo_1x1.png">
+  <script>
+    (function () {
+      try {
+        var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!rm && sessionStorage.getItem("dls_wipe_in") === "1") {
+          document.documentElement.classList.add("wipe-active");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
+
+  <!-- BARRA DE NAVEGACIÓN FIJA -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="DLS Automation — Inicio">
+        <img src="assets/DLS_Logo_Nav_Claro.png" alt="DLS Automation — Digital Logic Solutions" class="nav-logo" width="1039" height="200" loading="eager">
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="soluciones.html" aria-current="page">Soluciones</a>
+        <a href="sectores.html">Sectores</a>
+        <a href="#contacto" class="nav-cta mobile-only-cta">Contáctanos</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contacto" class="nav-cta desktop-cta">Contáctanos</a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CABECERA MODULAR: PANELES PARALELOS TRANSLÚCIDOS ESCALONADOS SANGRANDO ARRIBA Y DERECHA -->
+    <section class="page-hero page-hero--soluciones">
+      <svg class="page-hero-art" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="solPanelA" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#3B9EE3" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#0C5CA3" stop-opacity="0.06"/>
+          </linearGradient>
+          <linearGradient id="solPanelB" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#107EC9" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#021E55" stop-opacity="0.08"/>
+          </linearGradient>
+          <linearGradient id="solBusPulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3B9EE3"/>
+            <stop offset="50%" stop-color="#7CC4F8"/>
+            <stop offset="100%" stop-color="#3B9EE3"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Paneles modulares escalonados con paralaje desfasado (10s / 13s / 16s / 12s) -->
+        <g>
+          <!-- Panel 1 (profundidad trasera, sobresale por arriba) -->
+          <g class="amb-anim amb-panel-1">
+            <rect x="860" y="-44" width="150" height="260" rx="3" fill="url(#solPanelB)" stroke="#3B9EE3" stroke-opacity="0.28" stroke-width="1"/>
+            <line x1="882" y1="54" x2="988" y2="54" stroke="#7CC4F8" stroke-opacity="0.32" stroke-width="1"/>
+            <line x1="882" y1="128" x2="988" y2="128" stroke="#7CC4F8" stroke-opacity="0.22" stroke-width="1"/>
+          </g>
+
+          <!-- Panel 2 (intermedio escalonado) -->
+          <g class="amb-anim amb-panel-2">
+            <rect x="988" y="28" width="168" height="275" rx="3" fill="url(#solPanelA)" stroke="#3B9EE3" stroke-opacity="0.46" stroke-width="1.2"/>
+            <line x1="988" y1="30" x2="1156" y2="30" stroke="#7CC4F8" stroke-opacity="0.72" stroke-width="2.4"/>
+            <line x1="1012" y1="104" x2="1132" y2="104" stroke="#7CC4F8" stroke-opacity="0.36" stroke-width="1"/>
+            <line x1="1012" y1="176" x2="1132" y2="176" stroke="#7CC4F8" stroke-opacity="0.24" stroke-width="1"/>
+          </g>
+
+          <!-- Panel 3 (alto derecho, sobresale por arriba + puntos indicadores respiratorios) -->
+          <g class="amb-anim amb-panel-3">
+            <rect x="1132" y="-54" width="186" height="310" rx="3" fill="url(#solPanelA)" stroke="#7CC4F8" stroke-opacity="0.42" stroke-width="1.2"/>
+            <line x1="1158" y1="78" x2="1294" y2="78" stroke="#7CC4F8" stroke-opacity="0.42" stroke-width="1.2"/>
+            <line x1="1158" y1="164" x2="1294" y2="164" stroke="#3B9EE3" stroke-opacity="0.34" stroke-width="1"/>
+            <circle class="amb-anim amb-dot-pulse" cx="1174" cy="120" r="3.5" fill="#7CC4F8"/>
+            <circle class="amb-anim amb-dot-pulse amb-delay-1" cx="1194" cy="120" r="3.5" fill="#3B9EE3"/>
+          </g>
+
+          <!-- Panel 4 (sangra por la derecha y por abajo) -->
+          <g class="amb-anim amb-panel-4">
+            <rect x="1290" y="92" width="210" height="310" rx="3" fill="url(#solPanelB)" stroke="#3B9EE3" stroke-opacity="0.52" stroke-width="1.3"/>
+            <line x1="1290" y1="94" x2="1500" y2="94" stroke="#7CC4F8" stroke-opacity="0.78" stroke-width="2.4"/>
+            <line x1="1318" y1="186" x2="1500" y2="186" stroke="#7CC4F8" stroke-opacity="0.35" stroke-width="1"/>
+            <line x1="1318" y1="264" x2="1500" y2="264" stroke="#3B9EE3" stroke-opacity="0.28" stroke-width="1"/>
+          </g>
+
+          <!-- Bus de interconexión horizontal + pulso luminoso continuo (5.5s) atravesando el nodo -->
+          <polyline points="820,214 1030,214 1060,184 1500,184" fill="none" stroke="#3B9EE3" stroke-width="1.4" stroke-opacity="0.36"/>
+          <polyline class="amb-anim amb-bus-pulse" points="820,214 1030,214 1060,184 1500,184" fill="none" stroke="url(#solBusPulseGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle class="amb-anim amb-node-ring" cx="1030" cy="214" r="7.5" fill="none" stroke="#7CC4F8" stroke-width="1.1"/>
+          <circle class="amb-anim amb-dot-pulse" cx="1030" cy="214" r="3.5" fill="#021E55" stroke="#7CC4F8" stroke-width="1.6"/>
+        </g>
+
+        <!-- Acento modular discreto sangrando en la esquina inferior izquierda -->
+        <rect class="amb-anim amb-panel-bl" x="-36" y="294" width="124" height="90" rx="2" fill="#107EC9" fill-opacity="0.18" stroke="#3B9EE3" stroke-opacity="0.32" stroke-width="1"/>
+      </svg>
+
+      <div class="container page-hero-inner">
+        <p class="hero-eyebrow">Portafolio de Ingeniería</p>
+        <h1>Soluciones Técnicas con Impacto Operativo Real</h1>
+        <p class="page-hero-lead">
+          Cuatro líneas de ingeniería industrial y de edificios ejecutadas bajo estándares internacionales y arquitectura abierta.
+        </p>
+
+        <nav class="page-jump-nav" aria-label="Saltos rápidos a líneas de solución">
+          <a href="#automatizacion-plc">Automatización y PLC</a>
+          <a href="#control-electrico">Control Eléctrico y Tableros</a>
+          <a href="#bms-energia">BMS y Energía</a>
+          <a href="#diagnostico-mantenimiento">Diagnóstico y Mantenimiento</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- AUTOMATIZACIÓN INDUSTRIAL Y PLC -->
+    <section class="section section-alt" id="automatizacion-plc">
+      <div class="container detail-grid">
+        <div class="detail-media" data-reveal>
+          <img src="assets/img/sol_plc_scada.webp" alt="Controlador PLC modular y arquitectura de automatización industrial" width="1620" height="1080">
+        </div>
+
+        <div class="detail-body" data-reveal>
+          <div class="detail-tag-row">
+            <svg class="detail-tag-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="1"/><rect x="9" y="9" width="6" height="6"/>
+              <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+              <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+            </svg>
+            <span class="detail-tag">Automatización</span>
+          </div>
+          <h2>Automatización Industrial y PLC</h2>
+          <p class="detail-summary">
+            Diseñamos e integramos sistemas de control para procesos productivos y maquinaria industrial, priorizando estabilidad operativa, visibilidad en pantalla y escalabilidad.
+          </p>
+
+          <ul class="check-list">
+            <li>Arquitecturas de control industrial y programación modular bajo estándares internacionales.</li>
+            <li>Interfaces operativas HMI y supervisión SCADA con gestión centralizada de alarmas y tendencias.</li>
+            <li>Integración de variadores de frecuencia, accionamientos e instrumentación de proceso.</li>
+            <li>Modernización y migración progresiva de plataformas heredadas con mínima afectación operativa.</li>
+          </ul>
+
+          <div class="impact-box">
+            <strong>Estabilidad de producción y control total</strong>
+            <p>
+              Mayor repetibilidad del proceso, visibilidad inmediata del estado de planta para el equipo operativo y reducción sostenida de paradas no programadas.
+            </p>
+          </div>
+
+          <div class="detail-actions">
+            <a href="#contacto" class="btn btn-primary" data-topic="Automatización Industrial y PLC">Solicitar evaluación &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTROL ELÉCTRICO Y TABLEROS -->
+    <section class="section section-base" id="control-electrico">
+      <div class="container detail-grid is-reversed">
+        <div class="detail-media" data-reveal>
+          <img src="assets/img/sol_tableros.webp" alt="Gabinete eléctrico industrial de fuerza y control bajo estándares internacionales" width="1620" height="1080">
+        </div>
+
+        <div class="detail-body" data-reveal>
+          <div class="detail-tag-row">
+            <svg class="detail-tag-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/>
+            </svg>
+            <span class="detail-tag">Control Eléctrico</span>
+          </div>
+          <h2>Control Eléctrico y Tableros</h2>
+          <p class="detail-summary">
+            Desarrollamos y modernizamos soluciones de fuerza y control eléctrico diseñadas para garantizar confiabilidad, protección de activos y cumplimiento normativo.
+          </p>
+
+          <ul class="check-list">
+            <li>Ingeniería e integración de tableros de fuerza, control y arranque de motores.</li>
+            <li>Actualización y normalización de infraestructura eléctrica existente para mayor confiabilidad.</li>
+            <li>Diseño estructurado orientado a la seguridad eléctrica, ventilación adecuada y facilidad de servicio.</li>
+            <li>Documentación técnica actualizada para facilitar la gestión y expansión futura de la instalación.</li>
+          </ul>
+
+          <div class="impact-box">
+            <strong>Infraestructura eléctrica segura y mantenible</strong>
+            <p>
+              Menor incidencia de fallas imprevistas, intervención ágil ante expansiones futuras y mayor protección eléctrica para sus equipos y operación diaria.
+            </p>
+          </div>
+
+          <div class="detail-actions">
+            <a href="#contacto" class="btn btn-primary" data-topic="Control Eléctrico y Tableros">Solicitar evaluación &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SISTEMAS BMS Y MONITOREO ENERGÉTICO -->
+    <section class="section section-alt" id="bms-energia">
+      <div class="container detail-grid">
+        <div class="detail-media is-diagram" data-reveal>
+          <img src="assets/img/sol_bms_ems.webp" alt="Diagrama isométrico de integración BMS en edificios: climatización HVAC, iluminación, bombeo, medición eléctrica y zona de monitoreo" width="1400" height="1050">
+        </div>
+
+        <div class="detail-body" data-reveal>
+          <div class="detail-tag-row">
+            <svg class="detail-tag-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span class="detail-tag">BMS y Energía</span>
+          </div>
+          <h2>Sistemas BMS y Monitoreo Energético</h2>
+          <p class="detail-summary">
+            Centralizamos la gestión electromecánica y el monitoreo energético de hoteles, edificios e industrias para lograr confort estable y control efectivo del gasto eléctrico.
+          </p>
+
+          <ul class="check-list">
+            <li>Control inteligente de climatización (chillers, manejadoras, bombeo) e iluminación técnica.</li>
+            <li>Monitoreo eléctrico y análisis de calidad de energía por zonas y cargas críticas.</li>
+            <li>Integración sobre protocolos abiertos Modbus y BACnet sin ataduras a plataformas cerradas.</li>
+            <li>Optimización de horarios operativos, control de demanda pico y alertas tempranas de consumo.</li>
+          </ul>
+
+          <div class="impact-box">
+            <strong>Visibilidad real y eficiencia del consumo eléctrico</strong>
+            <p>
+              Control preciso sobre dónde y cuándo se consume la energía, eliminación de desperdicios fuera de horario y reducción directa del costo operativo.
+            </p>
+          </div>
+
+          <div class="detail-actions">
+            <a href="#contacto" class="btn btn-primary" data-topic="Sistemas BMS y Monitoreo Energético">Solicitar evaluación &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGNÓSTICO Y MANTENIMIENTO INDUSTRIAL -->
+    <section class="section section-base" id="diagnostico-mantenimiento">
+      <div class="container detail-grid is-reversed">
+        <div class="detail-media" data-reveal>
+          <img src="assets/img/sol_diagnostico.webp" alt="Equipo portátil conectado a gabinete eléctrico industrial para diagnóstico técnico y monitoreo de tendencias" width="1400" height="787">
+        </div>
+
+        <div class="detail-body" data-reveal>
+          <div class="detail-tag-row">
+            <svg class="detail-tag-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+            <span class="detail-tag">Mantenimiento</span>
+          </div>
+          <h2>Diagnóstico y Mantenimiento Industrial</h2>
+          <p class="detail-summary">
+            Brindamos soporte técnico especializado para resolver fallas complejas, prevenir interrupciones y proteger la disponibilidad continua de sus sistemas críticos.
+          </p>
+
+          <ul class="check-list">
+            <li>Diagnóstico especializado de sistemas electromecánicos, control industrial e instrumentación.</li>
+            <li>Programas preventivos orientados a anticipar desviaciones y prolongar la vida útil de los equipos.</li>
+            <li>Evaluación integral de estabilidad eléctrica, calidad de energía y desempeño de control.</li>
+            <li>Informes ejecutivos claros con hallazgos clave, causa raíz y plan de mejora priorizado.</li>
+          </ul>
+
+          <div class="impact-box">
+            <strong>Disponibilidad protegida y decisiones con respaldo</strong>
+            <p>
+              Resolución definitiva de fallas recurrentes, prevención de paradas imprevistas y criterios técnicos confiables para planificar la continuidad de sus instalaciones.
+            </p>
+          </div>
+
+          <div class="detail-actions">
+            <a href="#contacto" class="btn btn-primary" data-topic="Diagnóstico y Mantenimiento Industrial">Solicitar evaluación &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE #CONTACTO COMPARTIDO -->
+    <section class="section section-alt" id="contacto">
+      <div class="container contact-layout">
+        <div class="contact-copy" data-reveal>
+          <p class="section-eyebrow">Evaluación Técnica</p>
+          <h2>Solicite una evaluación para su instalación</h2>
+          <p class="contact-lead">
+            Indíquenos la línea de solución de su interés y coordinaremos una evaluación técnica ajustada a los objetivos de su operación.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Ubicación</span>
+              <strong>República Dominicana</strong>
+            </li>
+            <li>
+              <span class="contact-label">Correo</span>
+              <strong>ingenieria@dlsautomation.do</strong>
+            </li>
+            <li>
+              <span class="contact-label">Teléfono</span>
+              <strong>+1 (809) 000-0000</strong>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate data-reveal>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="nombre">Nombre *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Su nombre completo">
+            </div>
+            <div class="form-field">
+              <label for="empresa">Empresa *</label>
+              <input type="text" id="empresa" name="empresa" required placeholder="Nombre de su empresa">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="correo">Correo electrónico *</label>
+            <input type="email" id="correo" name="correo" required placeholder="correo@empresa.com">
+          </div>
+
+          <div class="form-field">
+            <label for="mensaje">Mensaje breve *</label>
+            <textarea id="mensaje" name="mensaje" rows="3" required placeholder="Indíquenos brevemente en qué podemos ayudarle..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar consulta</button>
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER CORPORATIVO -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand-link" aria-label="DLS Automation — Inicio">
+        <img src="assets/DLS_Logo_Nav_Oscuro.png" alt="DLS Automation — Digital Logic Solutions" class="footer-logo" width="1039" height="200">
+      </a>
+
+      <nav class="footer-nav" aria-label="Navegación inferior">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="soluciones.html">Soluciones</a>
+        <a href="sectores.html">Sectores</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; DLS Automation — Digital Logic Solutions &middot; República Dominicana.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

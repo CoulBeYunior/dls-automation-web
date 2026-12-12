@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conozca DLS Automation: ingeniería independiente en automatización, control eléctrico y gestión energética, misión, visión, valores y enfoque estratégico.">
+  <title>Nosotros | DLS Automation — Ingeniería en Automatización y Control</title>
+  <link rel="icon" type="image/png" href="assets/DLS_Isotipo_1x1.png">
+  <script>
+    (function () {
+      try {
+        var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!rm && sessionStorage.getItem("dls_wipe_in") === "1") {
+          document.documentElement.classList.add("wipe-active");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
+
+  <!-- BARRA DE NAVEGACIÓN FIJA -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="DLS Automation — Inicio">
+        <img src="assets/DLS_Logo_Nav_Claro.png" alt="DLS Automation — Digital Logic Solutions" class="nav-logo" width="1039" height="200" loading="eager">
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html" aria-current="page">Nosotros</a>
+        <a href="soluciones.html">Soluciones</a>
+        <a href="sectores.html">Sectores</a>
+        <a href="#contacto" class="nav-cta mobile-only-cta">Contáctanos</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contacto" class="nav-cta desktop-cta">Contáctanos</a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CABECERA INSTITUCIONAL: RETÍCULA ARQUITECTÓNICA + ARCOS CONCÉNTRICOS SANGRANDO + CINTA LATERAL -->
+    <section class="page-hero page-hero--nosotros">
+      <svg class="page-hero-art" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="nosGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#3B9EE3" stroke-width="0.7" stroke-opacity="0.22"/>
+          </pattern>
+          <linearGradient id="nosGridMaskGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#000000"/>
+            <stop offset="42%" stop-color="#000000"/>
+            <stop offset="78%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+          </linearGradient>
+          <mask id="nosGridMask">
+            <rect x="0" y="0" width="1440" height="340" fill="url(#nosGridMaskGrad)"/>
+          </mask>
+          <radialGradient id="nosArcGlow" cx="98%" cy="50%" r="44%">
+            <stop offset="0%" stop-color="#3B9EE3" stop-opacity="0.26"/>
+            <stop offset="60%" stop-color="#107EC9" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#021E55" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Retícula arquitectónica fina desvanecida hacia la derecha + nodos de intersección con pulso sutil -->
+        <rect x="0" y="0" width="1440" height="340" fill="url(#nosGrid)" mask="url(#nosGridMask)"/>
+        <rect class="amb-anim amb-glow-breathe" x="0" y="0" width="1440" height="340" fill="url(#nosArcGlow)"/>
+        <g>
+          <circle class="amb-anim amb-node-pulse" cx="936" cy="72" r="2.6" fill="#7CC4F8"/>
+          <circle class="amb-anim amb-node-pulse amb-delay-1" cx="1044" cy="144" r="2.8" fill="#3B9EE3"/>
+          <circle class="amb-anim amb-node-pulse amb-delay-2" cx="972" cy="252" r="2.4" fill="#7CC4F8"/>
+          <circle class="amb-anim amb-node-pulse amb-delay-3" cx="1116" cy="216" r="2.6" fill="#3B9EE3"/>
+        </g>
+
+        <!-- Cinta lateral inclinada sutil sangrando en el borde izquierdo -->
+        <polygon points="-20,-20 34,-20 14,360 -20,360" fill="#107EC9" fill-opacity="0.26"/>
+        <line x1="34" y1="-20" x2="14" y2="360" stroke="#3B9EE3" stroke-width="1.8" stroke-opacity="0.65"/>
+
+        <!-- Arcos concéntricos de precisión en rotación contrapuesta ultralenta (56s / 68s) -->
+        <g fill="none" transform="translate(1455 170)">
+          <g class="amb-anim amb-arc-cw">
+            <circle r="205" stroke="#3B9EE3" stroke-width="1.6" stroke-opacity="0.48" stroke-dasharray="18 10"/>
+            <circle r="365" stroke="#3B9EE3" stroke-width="1.2" stroke-opacity="0.34"/>
+            <circle r="540" stroke="#7CC4F8" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="90 22"/>
+            <line x1="-374" y1="0" x2="-356" y2="0" stroke="#7CC4F8" stroke-width="1.6" stroke-opacity="0.6"/>
+            <line x1="356" y1="0" x2="374" y2="0" stroke="#7CC4F8" stroke-width="1.6" stroke-opacity="0.6"/>
+          </g>
+          <g class="amb-anim amb-arc-ccw">
+            <circle r="130" stroke="#7CC4F8" stroke-width="1.4" stroke-opacity="0.58"/>
+            <circle r="285" stroke="#107EC9" stroke-width="2.2" stroke-opacity="0.52"/>
+            <circle r="450" stroke="#107EC9" stroke-width="1.0" stroke-opacity="0.26" stroke-dasharray="6 10"/>
+            <line x1="-293" y1="0" x2="-277" y2="0" stroke="#7CC4F8" stroke-width="1.5" stroke-opacity="0.58"/>
+            <line x1="277" y1="0" x2="293" y2="0" stroke="#7CC4F8" stroke-width="1.5" stroke-opacity="0.58"/>
+          </g>
+          <!-- Ejes radiales técnicos y nodos de calibración -->
+          <line x1="-580" y1="0" x2="0" y2="0" stroke="#3B9EE3" stroke-width="0.9" stroke-opacity="0.25"/>
+          <line x1="-460" y1="-265" x2="0" y2="0" stroke="#3B9EE3" stroke-width="0.9" stroke-opacity="0.2"/>
+          <line x1="-460" y1="265" x2="0" y2="0" stroke="#3B9EE3" stroke-width="0.9" stroke-opacity="0.2"/>
+          <circle class="amb-anim amb-node-pulse" cx="-285" cy="0" r="4" fill="#021E55" stroke="#7CC4F8" stroke-width="1.6"/>
+          <circle class="amb-anim amb-node-pulse amb-delay-1" cx="-316" cy="-182" r="3.5" fill="#021E55" stroke="#3B9EE3" stroke-width="1.5"/>
+          <circle class="amb-anim amb-node-pulse amb-delay-2" cx="-247" cy="142" r="3.5" fill="#021E55" stroke="#7CC4F8" stroke-width="1.5"/>
+        </g>
+      </svg>
+
+      <div class="container page-hero-inner">
+        <p class="hero-eyebrow">Sobre DLS Automation</p>
+        <h1>Ingeniería de Control Independiente, Confiable y Escalable</h1>
+        <p class="page-hero-lead">
+          Desarrollamos soluciones de automatización, infraestructura eléctrica y gestión energética enfocadas en continuidad operativa y eficiencia real.
+        </p>
+      </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section class="section section-alt">
+      <div class="container split-feature">
+        <div class="prose-block" data-reveal>
+          <div class="section-head section-head-compact">
+            <p class="section-eyebrow">Quiénes Somos</p>
+            <h2>Criterio técnico sin ataduras comerciales</h2>
+          </div>
+          <p>
+            <strong>DLS Automation</strong> (Digital Logic Solutions) es una firma dominicana de ingeniería especializada en automatización industrial, control eléctrico, sistemas BMS y eficiencia energética.
+          </p>
+          <p>
+            Operamos con un enfoque <strong>independiente de fabricante</strong>: seleccionamos la arquitectura tecnológica y el nivel de integración que mejor responden a los objetivos operativos y presupuestarios de cada cliente, evitando dependencias cerradas.
+          </p>
+          <p>
+            Cada solución se entrega con rigor de ingeniería, cumplimiento normativo y documentación clara para garantizar sostenibilidad a largo plazo en su instalación.
+          </p>
+        </div>
+
+        <aside class="philosophy-panel" aria-label="Filosofía y cultura corporativa de DLS Automation" data-reveal>
+          <svg class="focus-bg-art" viewBox="0 0 520 380" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+            <line x1="300" y1="0" x2="520" y2="220" stroke="#107EC9" stroke-opacity="0.28" stroke-width="1.6"/>
+            <line x1="370" y1="0" x2="520" y2="150" stroke="#107EC9" stroke-opacity="0.18" stroke-width="1"/>
+            <rect x="382" y="235" width="102" height="102" fill="none" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
+          </svg>
+          <p class="philosophy-eyebrow">FILOSOFÍA Y CULTURA</p>
+          <blockquote class="philosophy-quote">
+            «La buena ingeniería no ata al cliente a un proveedor; le entrega sistemas claros, medibles y fáciles de sostener en el tiempo.»
+          </blockquote>
+          <ul class="philosophy-list">
+            <li>
+              <strong>Independencia tecnológica:</strong> elegimos arquitecturas y protocolos abiertos según conveniencia operativa, nunca por ataduras comerciales.
+            </li>
+            <li>
+              <strong>Orden y rigor en campo:</strong> cada ejecución sigue criterio normativo y limpieza constructiva pensada para quien operará la planta mañana.
+            </li>
+            <li>
+              <strong>Autonomía para el cliente:</strong> entregamos documentación real, respaldos y trazabilidad completa sin cajas negras.
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MISIÓN, VISIÓN Y VALORES CORPORATIVOS -->
+    <section class="section section-base">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="section-eyebrow">Identidad y Propósito</p>
+          <h2>Misión, Visión y Valores Corporativos</h2>
+          <p>Principios claros que orientan cada proyecto de ingeniería y relación con nuestros clientes.</p>
+        </div>
+
+        <div class="mv-grid">
+          <article class="mv-card" data-reveal>
+            <h3>Misión</h3>
+            <p>
+              Proveer soluciones confiables de automatización industrial, control eléctrico, gestión de edificios y soporte técnico que impulsen la continuidad operativa, la seguridad y la eficiencia energética de nuestros clientes.
+            </p>
+          </article>
+
+          <article class="mv-card accent" data-reveal>
+            <h3>Visión y Objetivos Estratégicos</h3>
+            <p>
+              Consolidarnos en República Dominicana como un aliado estratégico de referencia por la solidez técnica, la transparencia y el impacto sostenible de cada proyecto.
+            </p>
+            <ul class="check-list">
+              <li>Impulsar arquitecturas abiertas y escalables que protejan la inversión tecnológica del cliente.</li>
+              <li>Elevar la confiabilidad operativa y el cumplimiento normativo en entornos industriales, hoteleros y corporativos.</li>
+              <li>Maximizar la eficiencia energética mediante control inteligente BMS y visibilidad continua del consumo.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card" data-reveal>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/>
+            </svg>
+            <h4>Integridad Técnica</h4>
+            <p>Recomendaciones objetivas basadas en criterio de ingeniería y beneficio real para su operación.</p>
+          </article>
+
+          <article class="value-card" data-reveal>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <h4>Seguridad Operativa</h4>
+            <p>Rigor normativo y protección integral de las personas, los activos y las instalaciones.</p>
+          </article>
+
+          <article class="value-card" data-reveal>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+            <h4>Transparencia</h4>
+            <p>Entregas documentadas, arquitecturas abiertas y claridad total en cada etapa del proyecto.</p>
+          </article>
+
+          <article class="value-card" data-reveal>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+            </svg>
+            <h4>Precisión</h4>
+            <p>Diseño técnico minucioso y altos estándares de calidad en cada sistema integrado.</p>
+          </article>
+
+          <article class="value-card" data-reveal>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            <h4>Compromiso Continuo</h4>
+            <p>Acompañamiento cercano y soporte especializado enfocado en la disponibilidad del negocio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENFOQUE ESTRATÉGICO (EJECUTIVO, SIN PROCESOS INTERNOS) -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="section-eyebrow">Enfoque Estratégico</p>
+          <h2>Acompañamiento integral orientado a resultados operativos</h2>
+          <p>Trabajamos con claridad desde la definición de objetivos hasta el respaldo continuo de su operación.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card" data-reveal>
+            <div class="step-head-row">
+              <svg class="step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <span class="step-kicker">Estrategia</span>
+            </div>
+            <h3>Alineación con la operación</h3>
+            <p>Comprendemos las metas productivas, operativas y energéticas de su instalación para definir un alcance claro y de alto impacto.</p>
+          </article>
+
+          <article class="step-card" data-reveal>
+            <div class="step-head-row">
+              <svg class="step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
+              </svg>
+              <span class="step-kicker">Diseño</span>
+            </div>
+            <h3>Ingeniería de precisión</h3>
+            <p>Estructuramos arquitecturas abiertas bajo estándares internacionales, seleccionando la tecnología óptima para su operación y crecimiento.</p>
+          </article>
+
+          <article class="step-card" data-reveal>
+            <div class="step-head-row">
+              <svg class="step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+              </svg>
+              <span class="step-kicker">Ejecución</span>
+            </div>
+            <h3>Implementación confiable</h3>
+            <p>Ejecutamos el montaje y puesta en marcha de sistemas garantizando estabilidad, seguridad eléctrica y mínima interrupción operativa.</p>
+          </article>
+
+          <article class="step-card" data-reveal>
+            <div class="step-head-row">
+              <svg class="step-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/>
+              </svg>
+              <span class="step-kicker">Respaldo</span>
+            </div>
+            <h3>Acompañamiento continuo</h3>
+            <p>Aseguramos transferencia técnica clara, documentación accesible y soporte especializado para sostener el desempeño a largo plazo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE #CONTACTO COMPARTIDO -->
+    <section class="section section-base" id="contacto">
+      <div class="container contact-layout">
+        <div class="contact-copy" data-reveal>
+          <p class="section-eyebrow">Contacto Técnico</p>
+          <h2>Conversemos sobre su próximo proyecto</h2>
+          <p class="contact-lead">
+            Comparta los detalles iniciales de su instalación o necesidad operativa y coordinaremos una evaluación técnica.
+          </p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Ubicación</span>
+              <strong>República Dominicana</strong>
+            </li>
+            <li>
+              <span class="contact-label">Correo</span>
+              <strong>ingenieria@dlsautomation.do</strong>
+            </li>
+            <li>
+              <span class="contact-label">Teléfono</span>
+              <strong>+1 (809) 000-0000</strong>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate data-reveal>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="nombre">Nombre *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Su nombre completo">
+            </div>
+            <div class="form-field">
+              <label for="empresa">Empresa *</label>
+              <input type="text" id="empresa" name="empresa" required placeholder="Nombre de su empresa">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="correo">Correo electrónico *</label>
+            <input type="email" id="correo" name="correo" required placeholder="correo@empresa.com">
+          </div>
+
+          <div class="form-field">
+            <label for="mensaje">Mensaje breve *</label>
+            <textarea id="mensaje" name="mensaje" rows="3" required placeholder="Indíquenos brevemente en qué podemos ayudarle..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar consulta</button>
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER CORPORATIVO -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand-link" aria-label="DLS Automation — Inicio">
+        <img src="assets/DLS_Logo_Nav_Oscuro.png" alt="DLS Automation — Digital Logic Solutions" class="footer-logo" width="1039" height="200">
+      </a>
+
+      <nav class="footer-nav" aria-label="Navegación inferior">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="soluciones.html">Soluciones</a>
+        <a href="sectores.html">Sectores</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; DLS Automation — Digital Logic Solutions &middot; República Dominicana.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
