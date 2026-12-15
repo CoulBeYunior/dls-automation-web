@@ -1802,12 +1802,23 @@ html.wipe-active .page-wipe {
 
 .footer-bottom {
   padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 20px;
 }
 
 .footer-bottom p {
   margin: 0;
   font-size: 0.82rem;
   color: var(--gray-light);
+}
+
+.footer-bottom .footer-proto-note {
+  font-size: 0.78rem;
+  color: #9BB0C9;
+  letter-spacing: 0.01em;
 }
 
 /* ==========================================================================
