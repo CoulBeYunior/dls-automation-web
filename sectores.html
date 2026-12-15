@@ -6,6 +6,7 @@
   <meta name="description" content="Sectores atendidos por DLS Automation: manufactura y zonas francas, hotelería y turismo, edificios comerciales y corporativos, y alimentos y agroindustria.">
   <title>Sectores | DLS Automation — Ingeniería en Automatización y Control</title>
   <link rel="icon" type="image/png" href="assets/DLS_Isotipo_1x1.png">
+  <link rel="preload" as="image" href="assets/DLS_Logo_Nav_Oscuro.png">
   <script>
     (function () {
       try {
@@ -19,7 +20,11 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
+  <div class="page-wipe" id="pageWipe" aria-hidden="true">
+    <div class="wipe-logo-wrap">
+      <span class="wipe-logo" aria-hidden="true"></span>
+    </div>
+  </div>
 
   <!-- BARRA DE NAVEGACIÓN FIJA -->
   <header class="site-header">
@@ -102,9 +107,7 @@
     <section class="section section-alt" id="manufactura">
       <div class="container detail-grid">
         <div class="detail-media" data-reveal>
-          <video class="sector-video" muted loop playsinline preload="auto" poster="assets/img/sec_manufactura.webp" aria-label="Video ilustrativo del sector manufactura y zonas francas">
-            <source src="assets/video/sec_manufactura.mp4" type="video/mp4">
-          </video>
+          <img src="assets/img/sec_manufactura.webp" alt="Vista panorámica de parque industrial y zona franca de manufactura con naves productivas y patios logísticos" width="1280" height="720" loading="eager" decoding="async">
         </div>
 
         <div class="detail-body" data-reveal>
@@ -138,9 +141,7 @@
     <section class="section section-base" id="hoteleria">
       <div class="container detail-grid is-reversed">
         <div class="detail-media" data-reveal>
-          <video class="sector-video" muted loop playsinline preload="auto" poster="assets/img/sec_hoteleria.webp" aria-label="Video ilustrativo del sector hotelería y turismo">
-            <source src="assets/video/sec_hoteleria.mp4" type="video/mp4">
-          </video>
+          <img src="assets/img/sec_hoteleria.webp" alt="Arquitectura hotelera de alto nivel con pabellón iluminado, piscina y áreas abiertas de confort" width="1280" height="720" loading="lazy" decoding="async">
         </div>
 
         <div class="detail-body" data-reveal>
@@ -173,9 +174,7 @@
     <section class="section section-alt" id="edificios">
       <div class="container detail-grid">
         <div class="detail-media" data-reveal>
-          <video class="sector-video" muted loop playsinline preload="auto" poster="assets/img/sec_edificios.webp" aria-label="Video ilustrativo del sector edificios comerciales y corporativos">
-            <source src="assets/video/sec_edificios.mp4" type="video/mp4">
-          </video>
+          <img src="assets/img/sec_edificios.webp" alt="Complejo de edificios comerciales y torres corporativas modernas con fachada acristalada e iluminación eficiente" width="1280" height="720" loading="lazy" decoding="async">
         </div>
 
         <div class="detail-body" data-reveal>
@@ -208,9 +207,7 @@
     <section class="section section-base" id="alimentos">
       <div class="container detail-grid is-reversed">
         <div class="detail-media" data-reveal>
-          <video class="sector-video" muted loop playsinline preload="auto" poster="assets/img/sec_alimentos.webp" aria-label="Video ilustrativo del sector alimentos y agroindustria">
-            <source src="assets/video/sec_alimentos.mp4" type="video/mp4">
-          </video>
+          <img src="assets/img/sec_alimentos.webp" alt="Línea automatizada de producción y horneado térmico en planta de procesamiento de alimentos" width="1280" height="720" loading="lazy" decoding="async">
         </div>
 
         <div class="detail-body" data-reveal>

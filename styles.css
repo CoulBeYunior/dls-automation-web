@@ -1,7 +1,7 @@
 /* ==========================================================================
-   DLS Automation — Hoja de Estilos Corporativa Multipágina (v2.5)
-   Paleta Clara Corporativa ("Papel Técnico") · Videos Originales HD
-   Cortina de Barrido GPU Determinística + Movimiento Ambiental 60 FPS
+   DLS Automation — Hoja de Estilos Corporativa Multipágina (v2.4.1)
+   Paleta Clara Corporativa ("Papel Técnico") · Videos Originales Hero HD
+   Cortina GPU con Logo Plateado Metálico + Animaciones Ambientales 60 FPS
    ========================================================================== */
 
 :root {
@@ -110,9 +110,9 @@ a {
 }
 
 /* ==========================================================================
-   TRANSICIÓN DE BARRIDO DETERMINÍSTICA GPU (UNIFICADA PARA TODOS LOS MOTORES)
-   Fase 1 (Salida): -100% -> 0% en 480ms cubic-bezier(0.76, 0, 0.24, 1)
-   Fase 2 (Entrada): 0% -> 100% en 580ms cubic-bezier(0.22, 1, 0.36, 1)
+   TRANSICIÓN DE BARRIDO DETERMINÍSTICA GPU CON LOGO PLATEADO METÁLICO
+   Fase 1 (Salida): -100% -> 0% en 260ms cubic-bezier(0.76, 0, 0.24, 1)
+   Fase 2 (Entrada): 0% -> 100% en 300ms cubic-bezier(0.22, 1, 0.36, 1)
    ========================================================================== */
 .page-wipe {
   position: fixed;
@@ -122,6 +122,9 @@ a {
   left: 0;
   inset: 0;
   z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: linear-gradient(125deg, #021E55 0%, #042564 58%, #062B6E 100%);
   border-left: 3px solid #107EC9;
   border-right: 3px solid #107EC9;
@@ -159,6 +162,57 @@ a {
   pointer-events: none;
 }
 
+.wipe-logo-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  filter: drop-shadow(0 6px 24px rgba(16, 126, 201, 0.28));
+  pointer-events: none;
+}
+
+.wipe-logo {
+  display: block;
+  width: clamp(210px, 30vw, 340px);
+  aspect-ratio: 1039 / 200;
+  background: linear-gradient(
+    115deg,
+    #8E9BAE 0%,
+    #D8E0EA 26%,
+    #FFFFFF 48%,
+    #B4C0CE 68%,
+    #EEF3F8 85%,
+    #8E9BAE 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 50%;
+  -webkit-mask-image: url("assets/DLS_Logo_Nav_Oscuro.png");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  mask-image: url("assets/DLS_Logo_Nav_Oscuro.png");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  animation: silverSheen 0.9s ease-in-out infinite alternate;
+  will-change: background-position;
+}
+
+@keyframes silverSheen {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+  .wipe-logo {
+    background: url("assets/DLS_Logo_Nav_Oscuro.png") center / contain no-repeat;
+    animation: none;
+    filter: brightness(1.18) saturate(0.12) contrast(1.06);
+  }
+}
+
 /* Fase 1A: anclaje síncrono al borde izquierdo antes de iniciar el barrido */
 .page-wipe.wipe-prep-in {
   transform: translate3d(-100%, 0, 0);
@@ -174,7 +228,7 @@ a {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: transform 480ms cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 260ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 /* Fase 2A: fotograma 0 en página destino (activado en <head> antes de pintar) */
@@ -192,7 +246,7 @@ html.wipe-active .page-wipe {
   opacity: 1;
   visibility: visible;
   pointer-events: none;
-  transition: transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ==========================================================================
@@ -930,10 +984,6 @@ html.wipe-active .page-wipe {
   transform: scale(1.03);
 }
 
-.img-bms-frame {
-  object-position: center 84%;
-}
-
 .media-card-body {
   padding: 20px 20px 22px 20px;
   display: flex;
@@ -1331,16 +1381,21 @@ html.wipe-active .page-wipe {
 
 .detail-media img {
   width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-
-.detail-media video {
-  width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
-  background: var(--navy);
+}
+
+.detail-media.is-diagram {
+  background: #FFFFFF;
+  padding: 4px;
+}
+
+.detail-media.is-diagram img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+  transform: none;
 }
 
 .detail-tag-row {
@@ -1949,6 +2004,10 @@ html.js-reveal [data-reveal].is-visible {
 
   .page-wipe {
     display: none !important;
+  }
+
+  .wipe-logo {
+    animation: none !important;
   }
 
   .amb-anim,

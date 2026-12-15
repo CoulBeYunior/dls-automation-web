@@ -6,6 +6,7 @@
   <meta name="description" content="Soluciones técnicas de DLS Automation: automatización industrial y PLC, control eléctrico y tableros, sistemas BMS y monitoreo energético, y diagnóstico industrial.">
   <title>Soluciones | DLS Automation — Ingeniería en Automatización y Control</title>
   <link rel="icon" type="image/png" href="assets/DLS_Isotipo_1x1.png">
+  <link rel="preload" as="image" href="assets/DLS_Logo_Nav_Oscuro.png">
   <script>
     (function () {
       try {
@@ -19,7 +20,11 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
+  <div class="page-wipe" id="pageWipe" aria-hidden="true">
+    <div class="wipe-logo-wrap">
+      <span class="wipe-logo" aria-hidden="true"></span>
+    </div>
+  </div>
 
   <!-- BARRA DE NAVEGACIÓN FIJA -->
   <header class="site-header">
@@ -214,8 +219,15 @@
     <!-- SISTEMAS BMS Y MONITOREO ENERGÉTICO -->
     <section class="section section-alt" id="bms-energia">
       <div class="container detail-grid">
-        <div class="detail-media" data-reveal>
-          <img src="assets/img/sol_bms_ems.webp" class="img-bms-frame" alt="Diagrama isométrico de integración BMS en edificios: climatización HVAC, iluminación, bombeo, medición eléctrica y zona de monitoreo" width="2336" height="1752">
+        <div class="detail-media is-diagram" data-reveal>
+          <img
+            src="assets/img/sol_bms_ems.webp"
+            srcset="assets/img/sol_bms_ems_sm.webp 640w, assets/img/sol_bms_ems.webp 1280w"
+            sizes="(max-width: 920px) 92vw, 560px"
+            alt="Diagrama isométrico de integración BMS en edificios: climatización HVAC, iluminación, bombeo, medición eléctrica y zona de monitoreo"
+            width="1280"
+            height="926"
+            decoding="async">
         </div>
 
         <div class="detail-body" data-reveal>

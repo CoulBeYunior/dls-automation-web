@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DLS Automation — Controlador Web Multipágina v2.5
-   Cortina de Barrido GPU Determinística + Hero Video Sincronizado + Sectores + Form
+   DLS Automation — Controlador Web Multipágina v2.4.1
+   Cortina de Barrido GPU con Logo Plateado + Hero Video Sincronizado + Form
    ========================================================================== */
 (function () {
   "use strict";
@@ -62,7 +62,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 2. CORTINA DE BARRIDO DETERMINÍSTICA GPU (100 % CONSISTENTE EN TODOS LOS MOTORES)
+  // 2. CORTINA DE BARRIDO DETERMINÍSTICA GPU CON LOGO PLATEADO (100 % CONSISTENTE)
   // --------------------------------------------------------------------------
   var wipe = document.getElementById("pageWipe");
   var wipeTimer = null;
@@ -109,7 +109,7 @@
   }
 
   // Fase 2 (Entrada): si <head> marcó wipe-active, la cortina ya cubre el 100 % desde el fotograma 0.
-  // Al estar listo el DOM + doble rAF, deslizamos suavemente hacia la derecha (0% -> 100%, 580ms).
+  // Al estar listo el DOM + doble rAF, deslizamos suavemente hacia la derecha (0% -> 100%, 300ms).
   function runEntryReveal() {
     try {
       sessionStorage.removeItem("dls_wipe_in");
@@ -142,7 +142,7 @@
         wipe.addEventListener("transitionend", onRevealEnd);
         wipe.classList.add("wipe-reveal");
         root.classList.remove("wipe-active");
-        wipeTimer = setTimeout(finishReveal, 660);
+        wipeTimer = setTimeout(finishReveal, 380);
       });
     });
   }
@@ -161,7 +161,7 @@
         if (root.classList.contains("wipe-active")) {
           resetWipe();
         }
-      }, 1400);
+      }, 1100);
     }
   }
 
@@ -197,7 +197,7 @@
     }
   }
 
-  // Fase 1 (Salida): intercepta clics a otras páginas .html y desliza cortina (-100% -> 0%, 480ms)
+  // Fase 1 (Salida): intercepta clics a otras páginas .html y desliza cortina (-100% -> 0%, 260ms)
   document.addEventListener("click", function (ev) {
     if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) {
       return;
@@ -230,7 +230,7 @@
     isNavigating = true;
     clearWipeTimers();
 
-    // Anclar al borde izquierdo (-100%) sin transición, forzar reflow y lanzar barrido GPU (480ms)
+    // Anclar al borde izquierdo (-100%) sin transición, forzar reflow y lanzar barrido GPU (260ms)
     root.classList.remove("wipe-active");
     wipe.classList.remove("wipe-cover", "wipe-reveal");
     wipe.classList.add("wipe-prep-in");
@@ -257,8 +257,8 @@
       wipe.addEventListener("transitionend", onCoverEnd);
       wipe.classList.remove("wipe-prep-in");
       wipe.classList.add("wipe-cover");
-      // Respaldo de seguridad a 520ms para no bloquear nunca la navegación
-      wipeTimer = setTimeout(commitNavigation, 520);
+      // Respaldo de seguridad a 310ms para no bloquear nunca la navegación
+      wipeTimer = setTimeout(commitNavigation, 310);
     });
   });
 
@@ -469,56 +469,7 @@
   })();
 
   // --------------------------------------------------------------------------
-  // 4. REPRODUCCIÓN BAJO DEMANDA DE VIDEOS DE SECTORES (IntersectionObserver)
-  // --------------------------------------------------------------------------
-  (function initSectorVideos() {
-    var sectorVideos = document.querySelectorAll(".sector-video");
-    if (!sectorVideos.length) return;
-
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      for (var v = 0; v < sectorVideos.length; v++) {
-        safePause(sectorVideos[v]);
-      }
-      return;
-    }
-
-    var visibleSet = new Set();
-
-    var videoObs = new IntersectionObserver(
-      function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          var vid = entries[i].target;
-          if (entries[i].isIntersecting) {
-            visibleSet.add(vid);
-            if (!document.hidden) {
-              safePlay(vid);
-            }
-          } else {
-            visibleSet.delete(vid);
-            safePause(vid);
-          }
-        }
-      },
-      { threshold: 0.25 }
-    );
-
-    for (var idx = 0; idx < sectorVideos.length; idx++) {
-      videoObs.observe(sectorVideos[idx]);
-    }
-
-    document.addEventListener("visibilitychange", function () {
-      visibleSet.forEach(function (vid) {
-        if (document.hidden) {
-          safePause(vid);
-        } else {
-          safePlay(vid);
-        }
-      });
-    });
-  })();
-
-  // --------------------------------------------------------------------------
-  // 5. SCROLL SUAVE PARA ANCLAS LOCALES Y ALINEACIÓN DE HASH ENTRE PÁGINAS
+  // 4. SCROLL SUAVE PARA ANCLAS LOCALES Y ALINEACIÓN DE HASH ENTRE PÁGINAS
   // --------------------------------------------------------------------------
   alignInitialHashNow();
   window.addEventListener("load", function () {
@@ -548,7 +499,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 6. TRANSICIONES DISCRETAS DE SCROLL (IntersectionObserver)
+  // 5. TRANSICIONES DISCRETAS DE SCROLL (IntersectionObserver)
   // --------------------------------------------------------------------------
   (function initScrollReveal() {
     var items = document.querySelectorAll("[data-reveal]");
@@ -583,7 +534,7 @@
   })();
 
   // --------------------------------------------------------------------------
-  // 7. VALIDACIÓN DEL FORMULARIO #contacto (4 CAMPOS + ENDPOINT GITHUB PAGES)
+  // 6. VALIDACIÓN DEL FORMULARIO #contacto (4 CAMPOS + ENDPOINT GITHUB PAGES)
   // --------------------------------------------------------------------------
   var form = document.getElementById("contactForm");
   var feedback = document.getElementById("formFeedback");
