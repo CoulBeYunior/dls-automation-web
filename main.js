@@ -109,7 +109,8 @@
   }
 
   // Fase 2 (Entrada): si <head> marcó wipe-active, la cortina ya cubre el 100 % desde el fotograma 0.
-  // Al estar listo el DOM + doble rAF, deslizamos suavemente hacia la derecha (0% -> 100%, 300ms).
+  // Esperamos a que el DOM y el primer pintado se estabilicen antes de deslizarla (0% -> 100%, 380ms)
+  // para evitar caída de fotogramas durante la decodificación inicial.
   function runEntryReveal() {
     try {
       sessionStorage.removeItem("dls_wipe_in");
@@ -126,23 +127,28 @@
       requestAnimationFrame(function () {
         if (!root.classList.contains("wipe-active")) return;
 
-        var done = false;
-        function finishReveal() {
-          if (done) return;
-          done = true;
-          wipe.removeEventListener("transitionend", onRevealEnd);
-          resetWipe();
-        }
-        function onRevealEnd(ev) {
-          if (ev.target === wipe && ev.propertyName === "transform") {
-            finishReveal();
-          }
-        }
+        // Breve respiro de 45ms tras el primer pintado para vaciar la cola de decodificación inicial
+        wipeTimer = setTimeout(function () {
+          if (!root.classList.contains("wipe-active")) return;
 
-        wipe.addEventListener("transitionend", onRevealEnd);
-        wipe.classList.add("wipe-reveal");
-        root.classList.remove("wipe-active");
-        wipeTimer = setTimeout(finishReveal, 380);
+          var done = false;
+          function finishReveal() {
+            if (done) return;
+            done = true;
+            wipe.removeEventListener("transitionend", onRevealEnd);
+            resetWipe();
+          }
+          function onRevealEnd(ev) {
+            if (ev.target === wipe && ev.propertyName === "transform") {
+              finishReveal();
+            }
+          }
+
+          wipe.addEventListener("transitionend", onRevealEnd);
+          wipe.classList.add("wipe-reveal");
+          root.classList.remove("wipe-active");
+          wipeTimer = setTimeout(finishReveal, 460);
+        }, 45);
       });
     });
   }
@@ -161,7 +167,7 @@
         if (root.classList.contains("wipe-active")) {
           resetWipe();
         }
-      }, 1100);
+      }, 1300);
     }
   }
 
@@ -197,7 +203,7 @@
     }
   }
 
-  // Fase 1 (Salida): intercepta clics a otras páginas .html y desliza cortina (-100% -> 0%, 260ms)
+  // Fase 1 (Salida): intercepta clics a otras páginas .html y desliza cortina (-100% -> 0%, 320ms)
   document.addEventListener("click", function (ev) {
     if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) {
       return;
@@ -230,7 +236,13 @@
     isNavigating = true;
     clearWipeTimers();
 
-    // Anclar al borde izquierdo (-100%) sin transición, forzar reflow y lanzar barrido GPU (260ms)
+    // Pausar cualquier video activo antes de deslizar la cortina para liberar 100 % el decodificador GPU
+    var playingVids = document.querySelectorAll("video");
+    for (var pv = 0; pv < playingVids.length; pv++) {
+      safePause(playingVids[pv]);
+    }
+
+    // Anclar al borde izquierdo (-100%) sin transición, forzar reflow y lanzar barrido GPU (320ms)
     root.classList.remove("wipe-active");
     wipe.classList.remove("wipe-cover", "wipe-reveal");
     wipe.classList.add("wipe-prep-in");
@@ -257,13 +269,42 @@
       wipe.addEventListener("transitionend", onCoverEnd);
       wipe.classList.remove("wipe-prep-in");
       wipe.classList.add("wipe-cover");
-      // Respaldo de seguridad a 310ms para no bloquear nunca la navegación
-      wipeTimer = setTimeout(commitNavigation, 310);
+      // Respaldo de seguridad a 380ms para no bloquear nunca la navegación
+      wipeTimer = setTimeout(commitNavigation, 380);
     });
   });
 
   // --------------------------------------------------------------------------
-  // 3. HERO CARRUSEL FULL-BLEED (duración sincronizada exactamente con el video original)
+  // 2B. PAUSA AUTOMÁTICA DE ANIMACIONES DE CABECERA CUANDO ESTÁN FUERA DE PANTALLA
+  // --------------------------------------------------------------------------
+  var heroInView = true;
+  (function initOffscreenPause() {
+    if (!("IntersectionObserver" in window)) return;
+    var targets = document.querySelectorAll(".hero-carousel, .page-hero");
+    if (!targets.length) return;
+
+    var obs = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var el = entries[i].target;
+          var visible = entries[i].isIntersecting;
+          el.classList.toggle("is-offscreen", !visible);
+          if (el.id === "heroCarousel") {
+            heroInView = visible;
+            el.dispatchEvent(new CustomEvent("dls:herovisibility", { detail: { visible: visible } }));
+          }
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    for (var t = 0; t < targets.length; t++) {
+      obs.observe(targets[t]);
+    }
+  })();
+
+  // --------------------------------------------------------------------------
+  // 3. HERO CARRUSEL FULL-BLEED (reproducción fluida sin tirones + sincronización exacta)
   // --------------------------------------------------------------------------
   (function initHeroCarousel() {
     var carousel = document.getElementById("heroCarousel");
@@ -281,6 +322,19 @@
     var remainingMs = 0;
     var activeEndedVideo = null;
     var activeEndedHandler = null;
+    var activePlayHandler = null;
+    var playWaitTimer = null;
+    var parkTimers = [];
+
+    // Precarga escalonada: Slide 3 pasa a preload="auto" tras window.load para no competir con Slide 2
+    window.addEventListener("load", function () {
+      var vids = carousel.querySelectorAll(".hero-video");
+      for (var i = 0; i < vids.length; i++) {
+        if (vids[i].getAttribute("preload") !== "auto") {
+          vids[i].setAttribute("preload", "auto");
+        }
+      }
+    });
 
     function getSlideDurationMs(idx) {
       var slide = slides[idx];
@@ -292,12 +346,20 @@
       return !isNaN(attr) && attr > 500 ? attr : 5000;
     }
 
-    function detachEndedListener() {
+    function detachVideoListeners() {
+      if (playWaitTimer) {
+        clearTimeout(playWaitTimer);
+        playWaitTimer = null;
+      }
       if (activeEndedVideo && activeEndedHandler) {
         activeEndedVideo.removeEventListener("ended", activeEndedHandler);
       }
+      if (activeEndedVideo && activePlayHandler) {
+        activeEndedVideo.removeEventListener("playing", activePlayHandler);
+      }
       activeEndedVideo = null;
       activeEndedHandler = null;
+      activePlayHandler = null;
     }
 
     function clearSlideTimer() {
@@ -307,7 +369,14 @@
       }
     }
 
-    function restartProgressBar(idx, durationMs) {
+    function clearParkTimers() {
+      for (var i = 0; i < parkTimers.length; i++) {
+        clearTimeout(parkTimers[i]);
+      }
+      parkTimers = [];
+    }
+
+    function restartProgressBar(idx, durationMs, holdPaused) {
       for (var i = 0; i < progBtns.length; i++) {
         var btn = progBtns[i];
         var fill = btn.querySelector(".hero-prog-fill");
@@ -315,6 +384,7 @@
         btn.setAttribute("aria-selected", "false");
         if (fill) {
           fill.style.animation = "none";
+          fill.style.animationPlayState = "";
           void fill.offsetWidth;
           fill.style.animation = "";
         }
@@ -323,34 +393,57 @@
         progBtns[idx].style.setProperty("--slide-duration", durationMs + "ms");
         progBtns[idx].classList.add("is-active");
         progBtns[idx].setAttribute("aria-selected", "true");
+        var activeFill = progBtns[idx].querySelector(".hero-prog-fill");
+        if (activeFill && holdPaused) {
+          activeFill.style.animationPlayState = "paused";
+        }
+      }
+    }
+
+    function releaseProgressBar(idx) {
+      if (!progBtns[idx]) return;
+      var activeFill = progBtns[idx].querySelector(".hero-prog-fill");
+      if (activeFill) {
+        activeFill.style.animationPlayState = "";
       }
     }
 
     function scheduleAdvance(delayMs, hasVideo) {
       clearSlideTimer();
-      if (paused || document.hidden) return;
+      if (paused || document.hidden || !heroInView) return;
       slideStartedAt = Date.now();
       remainingMs = Math.max(120, delayMs);
-      // En slides de video, el evento `ended` dispara el avance exacto; el timer actúa como respaldo seguro
       var safeDelay = hasVideo ? remainingMs + 450 : remainingMs;
       timer = setTimeout(function () {
         goTo(current + 1);
       }, safeDelay);
     }
 
-    function pauseInactiveVideos(activeIdx) {
+    function pauseAndParkInactiveVideos(activeIdx) {
+      clearParkTimers();
       for (var i = 0; i < slides.length; i++) {
         if (i === activeIdx) continue;
         var vid = slides[i].querySelector(".hero-video");
         if (vid) {
           safePause(vid);
+          // Rebobinar a t=0 una vez completado el fade-out (700ms) para que el próximo ingreso sea instantáneo
+          (function (v) {
+            var pt = setTimeout(function () {
+              if (v.paused && v.currentTime > 0.05) {
+                try {
+                  v.currentTime = 0;
+                } catch (e) {}
+              }
+            }, 700);
+            parkTimers.push(pt);
+          })(vid);
         }
       }
     }
 
     function goTo(index) {
       clearSlideTimer();
-      detachEndedListener();
+      detachVideoListeners();
 
       current = (index + slides.length) % slides.length;
       for (var i = 0; i < slides.length; i++) {
@@ -359,37 +452,70 @@
         slides[i].setAttribute("aria-hidden", String(!active));
       }
 
-      pauseInactiveVideos(current);
+      pauseAndParkInactiveVideos(current);
 
       var activeSlide = slides[current];
       var activeVid = activeSlide.querySelector(".hero-video");
       var durationMs = getSlideDurationMs(current);
       remainingMs = durationMs;
 
-      restartProgressBar(current, durationMs);
-
       if (activeVid) {
-        try {
-          activeVid.currentTime = 0;
-        } catch (e) {}
+        if (activeVid.ended || activeVid.currentTime > 0.15) {
+          try {
+            activeVid.currentTime = 0;
+          } catch (e) {}
+        }
 
         var expectedSlide = current;
         activeEndedVideo = activeVid;
         activeEndedHandler = function () {
-          if (current === expectedSlide && !paused && !document.hidden) {
+          if (current === expectedSlide && !paused && !document.hidden && heroInView) {
             goTo(current + 1);
           }
         };
         activeVid.addEventListener("ended", activeEndedHandler);
 
-        if (!paused && !prefersReducedMotion && !document.hidden) {
-          safePlay(activeVid);
-        } else {
-          safePause(activeVid);
-        }
-      }
+        var shouldPlay = !paused && !prefersReducedMotion && !document.hidden && heroInView;
+        var isReadyNow = activeVid.readyState >= 3;
 
-      scheduleAdvance(durationMs, Boolean(activeVid));
+        if (!shouldPlay) {
+          restartProgressBar(current, durationMs, false);
+          safePause(activeVid);
+          return;
+        }
+
+        if (isReadyNow) {
+          restartProgressBar(current, durationMs, false);
+          safePlay(activeVid);
+          scheduleAdvance(durationMs, true);
+        } else {
+          // Si el video aún está decodificando su primer fotograma, esperamos `playing` antes de correr la barra
+          restartProgressBar(current, durationMs, true);
+          var started = false;
+          function startSync() {
+            if (started || current !== expectedSlide) return;
+            started = true;
+            if (playWaitTimer) {
+              clearTimeout(playWaitTimer);
+              playWaitTimer = null;
+            }
+            var exactDur = getSlideDurationMs(expectedSlide);
+            remainingMs = exactDur;
+            if (progBtns[expectedSlide]) {
+              progBtns[expectedSlide].style.setProperty("--slide-duration", exactDur + "ms");
+            }
+            releaseProgressBar(expectedSlide);
+            scheduleAdvance(exactDur, true);
+          }
+          activePlayHandler = startSync;
+          activeVid.addEventListener("playing", activePlayHandler, { once: true });
+          safePlay(activeVid);
+          playWaitTimer = setTimeout(startSync, 1400);
+        }
+      } else {
+        restartProgressBar(current, durationMs, false);
+        scheduleAdvance(durationMs, false);
+      }
     }
 
     function setPaused(state) {
@@ -421,7 +547,7 @@
             goTo(current + 1);
             return;
           }
-          if (!prefersReducedMotion && !document.hidden) {
+          if (!prefersReducedMotion && !document.hidden && heroInView) {
             safePlay(activeVid);
           }
         }
@@ -443,9 +569,9 @@
       });
     }
 
-    document.addEventListener("visibilitychange", function () {
+    function syncRuntimeState() {
       var activeVid = slides[current].querySelector(".hero-video");
-      if (document.hidden) {
+      if (document.hidden || !heroInView) {
         clearSlideTimer();
         if (activeVid) safePause(activeVid);
         carousel.classList.add("is-paused");
@@ -458,7 +584,10 @@
           scheduleAdvance(remainingMs || getSlideDurationMs(current), Boolean(activeVid));
         }
       }
-    });
+    }
+
+    document.addEventListener("visibilitychange", syncRuntimeState);
+    carousel.addEventListener("dls:herovisibility", syncRuntimeState);
 
     carousel.classList.toggle("is-paused", paused);
     if (pauseBtn) {

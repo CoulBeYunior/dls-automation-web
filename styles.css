@@ -16,7 +16,7 @@
 
   --bg-base: #E9EEF4;
   --bg-alt: #F2F5F9;
-  --header-bg: rgba(242, 245, 249, 0.94);
+  --header-bg: rgba(242, 245, 249, 0.98);
   --header-border: #D5DEE8;
   --mobile-nav-bg: #F2F5F9;
   --mobile-nav-bottom: #021E55;
@@ -111,8 +111,9 @@ a {
 
 /* ==========================================================================
    TRANSICIÓN DE BARRIDO DETERMINÍSTICA GPU CON LOGO PLATEADO METÁLICO
-   Fase 1 (Salida): -100% -> 0% en 260ms cubic-bezier(0.76, 0, 0.24, 1)
-   Fase 2 (Entrada): 0% -> 100% en 300ms cubic-bezier(0.22, 1, 0.36, 1)
+   100 % compositor-only (transform + opacity, 0 repaints en reposo)
+   Fase 1 (Salida): -100% -> 0% en 320ms cubic-bezier(0.65, 0, 0.35, 1)
+   Fase 2 (Entrada): 0% -> 100% en 380ms cubic-bezier(0.22, 1, 0.36, 1)
    ========================================================================== */
 .page-wipe {
   position: fixed;
@@ -125,18 +126,16 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
+  contain: layout paint style;
   background: linear-gradient(125deg, #021E55 0%, #042564 58%, #062B6E 100%);
   border-left: 3px solid #107EC9;
   border-right: 3px solid #107EC9;
-  box-shadow: inset -28px 0 44px -18px rgba(59, 158, 227, 0.34),
-              inset 28px 0 44px -18px rgba(59, 158, 227, 0.24);
   transform: translate3d(-100%, 0, 0);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  will-change: transform;
   transition: none;
 }
 
@@ -168,15 +167,24 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 24px;
-  filter: drop-shadow(0 6px 24px rgba(16, 126, 201, 0.28));
+  padding: 28px 42px;
+  pointer-events: none;
+}
+
+.wipe-logo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -14px -24px;
+  background: radial-gradient(ellipse at center, rgba(16, 126, 201, 0.28) 0%, rgba(16, 126, 201, 0) 68%);
   pointer-events: none;
 }
 
 .wipe-logo {
+  position: relative;
   display: block;
   width: clamp(210px, 30vw, 340px);
   aspect-ratio: 1039 / 200;
+  overflow: hidden;
   background: linear-gradient(
     115deg,
     #8E9BAE 0%,
@@ -186,8 +194,6 @@ a {
     #EEF3F8 85%,
     #8E9BAE 100%
   );
-  background-size: 200% 100%;
-  background-position: 100% 50%;
   -webkit-mask-image: url("assets/DLS_Logo_Nav_Oscuro.png");
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
@@ -196,20 +202,42 @@ a {
   mask-repeat: no-repeat;
   mask-position: center;
   mask-size: contain;
-  animation: silverSheen 0.9s ease-in-out infinite alternate;
-  will-change: background-position;
+}
+
+/* Destello plateado satinado 100 % GPU (solo activo durante la transición real) */
+.wipe-logo::after {
+  content: "";
+  position: absolute;
+  inset: -20% -35%;
+  background: linear-gradient(
+    108deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: translate3d(-120%, 0, 0);
+  pointer-events: none;
+}
+
+.page-wipe.wipe-cover .wipe-logo::after,
+html.wipe-active .page-wipe .wipe-logo::after,
+.page-wipe.wipe-reveal .wipe-logo::after {
+  animation: silverSheen 0.85s ease-in-out infinite;
 }
 
 @keyframes silverSheen {
-  0% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% { transform: translate3d(-120%, 0, 0); }
+  100% { transform: translate3d(120%, 0, 0); }
 }
 
 @supports not ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
   .wipe-logo {
     background: url("assets/DLS_Logo_Nav_Oscuro.png") center / contain no-repeat;
-    animation: none;
     filter: brightness(1.18) saturate(0.12) contrast(1.06);
+  }
+
+  .wipe-logo::after {
+    display: none;
   }
 }
 
@@ -219,6 +247,7 @@ a {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  will-change: transform;
   transition: none;
 }
 
@@ -228,7 +257,8 @@ a {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: transform 260ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  transition: transform 320ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* Fase 2A: fotograma 0 en página destino (activado en <head> antes de pintar) */
@@ -237,6 +267,7 @@ html.wipe-active .page-wipe {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  will-change: transform;
   transition: none;
 }
 
@@ -246,7 +277,8 @@ html.wipe-active .page-wipe {
   opacity: 1;
   visibility: visible;
   pointer-events: none;
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ==========================================================================
@@ -258,8 +290,6 @@ html.wipe-active .page-wipe {
   z-index: 100;
   height: var(--header-height);
   background: var(--header-bg);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--header-border);
 }
 
@@ -388,6 +418,7 @@ html.wipe-active .page-wipe {
   color: var(--white);
   min-height: 645px;
   overflow: hidden;
+  contain: layout paint style;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -436,6 +467,9 @@ html.wipe-active .page-wipe {
   max-width: none;
   object-fit: cover;
   object-position: center center;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   z-index: 0;
 }
 
@@ -690,6 +724,7 @@ html.wipe-active .page-wipe {
   color: var(--white);
   padding: 72px 0 64px 0;
   overflow: hidden;
+  contain: layout paint style;
   border-bottom: 3px solid var(--accent-graphic);
 }
 
@@ -713,7 +748,6 @@ html.wipe-active .page-wipe {
   object-fit: cover;
   object-position: 75% center;
   opacity: 0.24;
-  filter: grayscale(15%) contrast(1.08);
   z-index: 0;
   pointer-events: none;
 }
@@ -1693,10 +1727,17 @@ html.wipe-active .page-wipe {
 
 /* ==========================================================================
    MOVIMIENTO AMBIENTAL PREMIUM EN FONDOS (GPU-ONLY · 60 FPS)
-   Propiedades exclusivas: transform, opacity y stroke-dashoffset
+   Se pausa automáticamente cuando la cabecera sale del viewport o el slide está inactivo
    ========================================================================== */
-.amb-anim {
-  will-change: transform, opacity;
+.hero-slide:not(.is-active) .amb-anim,
+.is-offscreen .amb-anim,
+.is-offscreen .page-hero-photo {
+  animation-play-state: paused !important;
+}
+
+/* En slides de video Full HD, mantenemos los planos SVG estáticos para evitar recompositing sobre el video */
+.hero-slide-photo .amb-anim {
+  animation: none !important;
 }
 
 .amb-delay-1 {
@@ -2006,7 +2047,8 @@ html.js-reveal [data-reveal].is-visible {
     display: none !important;
   }
 
-  .wipe-logo {
+  .wipe-logo,
+  .wipe-logo::after {
     animation: none !important;
   }
 
