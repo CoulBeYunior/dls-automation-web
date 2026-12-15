@@ -1,8 +1,40 @@
 /* ==========================================================================
-   DLS Automation — Hoja de Estilos Corporativa Multipágina (v2.4.1)
-   Paleta Clara Corporativa ("Papel Técnico") · Videos Originales Hero HD
+   DLS Automation — Hoja de Estilos Corporativa Multipágina (v2.4.3)
+   Paleta Clara Corporativa ("Papel Técnico") · IBM Plex Sans Local WOFF2
    Cortina GPU con Logo Plateado Metálico + Animaciones Ambientales 60 FPS
    ========================================================================== */
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('assets/fonts/ibm-plex-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('assets/fonts/ibm-plex-sans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('assets/fonts/ibm-plex-sans-600i.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('assets/fonts/ibm-plex-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
@@ -2146,6 +2178,58 @@ html.js-reveal [data-reveal].is-visible {
 }
 
 /* ==========================================================================
+   PÁGINA 404 CORPORATIVA (404.html)
+   ========================================================================== */
+.error-page-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.error-page-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.error-hero {
+  width: 100%;
+  padding: 72px 0;
+}
+
+.error-card {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 44px 40px;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent-graphic);
+  border-radius: var(--radius);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.error-card h1 {
+  margin: 0 0 14px 0;
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.error-lead {
+  margin: 0 0 28px 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
    RESPONSIVE (<= 1080px, <= 920px, <= 720px MÓVIL 390px)
    ========================================================================== */
 @media (max-width: 1080px) {
@@ -2354,6 +2438,14 @@ html.js-reveal [data-reveal].is-visible {
 
   .contact-form {
     padding: 22px 20px;
+  }
+
+  .error-hero {
+    padding: 44px 0;
+  }
+
+  .error-card {
+    padding: 28px 22px;
   }
 
   .social-channels-card {
