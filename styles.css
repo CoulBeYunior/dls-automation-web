@@ -1536,7 +1536,7 @@ html.wipe-active .page-wipe {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 50px;
-  align-items: start;
+  align-items: center;
 }
 
 .contact-copy h2 {
@@ -1580,6 +1580,59 @@ html.wipe-active .page-wipe {
 .contact-list strong {
   font-size: 0.96rem;
   color: var(--text-primary);
+}
+
+.social-channels-card {
+  margin-top: 24px;
+  padding: 18px 20px;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-graphic);
+  border-radius: var(--radius);
+}
+
+.social-channels-title {
+  margin: 0 0 12px 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.social-btn-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: default;
+  user-select: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.social-btn:hover {
+  border-color: #B8C7D9;
+  background: #E8EFF7;
+}
+
+.social-icon {
+  flex-shrink: 0;
+  color: var(--accent-interactive);
 }
 
 .contact-form {
@@ -2301,6 +2354,21 @@ html.js-reveal [data-reveal].is-visible {
 
   .contact-form {
     padding: 22px 20px;
+  }
+
+  .social-channels-card {
+    padding: 16px;
+  }
+
+  .social-btn-group {
+    gap: 8px;
+  }
+
+  .social-btn {
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 6px;
+    font-size: 0.78rem;
   }
 
   .footer-inner {
